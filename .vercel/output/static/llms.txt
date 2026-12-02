@@ -27,6 +27,23 @@ FIA Plan is the house seat: $50/month. FIA Plan is an alternative to a single-de
 
 Rooms stay separate. Conversations, files, matters, and memory are not shared across desks. The only cross-desk object is a user-authorised FIA Brief.
 
+
+## FIA Lite
+
+FIA Lite packages each app's method and skills to run inside the AI subscription you already pay for. It is a $99 USD one-time licence per app, paid securely through Stripe. There is no per-run charge from FIA. After purchase, FIA emails a licence key and signed download links.
+
+Every Lite package ships a Claude Project pack, a Claude Desktop extension (.mcpb), a Grok Build pack, and a ChatGPT plugin. The ChatGPT plugin currently works in ChatGPT's Work tab; support for the Chat tab is coming. LIA Lite also includes a ChatGPT custom GPT. Aquinian Lite also includes a Claude skills zip. More platforms coming: Gemini and Meta AI are in progress. Aquinian Lite is not Aquinian Studio and does not run two engines. Lite is not a Pro seat.
+
+- [LIA Lite](https://legalintel.ai/lia-lite)
+- [Aquinian Lite](https://aquinian.com/aquinian-lite)
+- [Brandium Lite](https://brandium.pro/brandium-lite)
+- [CFO Sentinel Lite](https://cfosentinel.pro/lite)
+- [Cine Novelist Lite](https://cinenovelist.com/cine-novelist-lite)
+- [ExecMind Lite](https://execmind.app/execmind-lite)
+- [MIA Lite](https://medicalintel.org/mia-lite)
+
+The explainer and pricing card live at https://federatedintel.ai/lite and on Work.
+
 ## Method
 
 Seven specialist systems. Two engines: a generation engine proposes; a symbolic engine tests. Symbolic arbitration, sequential reasoning, and a visible distinction between evidence, inference, and gap. A conclusion that cannot be reconstructed is not ready for this kind of work.
@@ -42,6 +59,7 @@ The patented federated system — seven specialists reasoning together under arb
 
 - Home: https://federatedintel.ai/
 - Work: https://federatedintel.ai/work
+- Lite: https://federatedintel.ai/lite
 - LIA product page: https://federatedintel.ai/work/lia
 - MIA case study: https://federatedintel.ai/work/mia
 - CFO Sentinel case study: https://federatedintel.ai/work/cfo-sentinel

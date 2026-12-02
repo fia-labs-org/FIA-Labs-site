@@ -8,9 +8,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const HOUSE_SEAT_FILES = [
   "src/lib/site.ts",
   "src/components/fia-plan-section.tsx",
+  "src/components/lite-section.tsx",
   "src/routes/work.index.tsx",
   "src/routes/company.tsx",
   "src/routes/index.tsx",
+  "src/routes/lite.tsx",
   "src/routes/work.$slug.tsx",
   "src/components/site-footer.tsx",
 ];
@@ -302,5 +304,109 @@ describe("November 2026 LIA line and FIA Plan wording", () => {
       /label: "Brandium: positioning, creative strategy, and acquisition under unit economics"/,
     );
     assert.match(site, /href: "https:\/\/chambers\.legalintel\.ai"/);
+  });
+});
+
+
+describe("FIA Lite pricing and platforms", () => {
+  const site = read("src/lib/site.ts");
+  const litePage = read("src/routes/lite.tsx");
+  const liteSection = read("src/components/lite-section.tsx");
+  const footer = read("src/components/site-footer.tsx");
+  const sitemap = read("public/sitemap.xml");
+  const llms = read("public/llms.txt");
+
+  const liteFiles = [
+    "src/lib/site.ts",
+    "src/components/lite-section.tsx",
+    "src/routes/lite.tsx",
+    "src/routes/work.index.tsx",
+    "src/routes/index.tsx",
+    "src/routes/company.tsx",
+    "public/llms.txt",
+  ];
+
+  it("lists Lite in the nav, footer, sitemap and llms.txt", () => {
+    assert.match(site, /href: "\/lite", label: "Lite", index: "06"/);
+    assert.match(footer, /NAV\.map/); // Lite is in the Index via NAV
+    assert.match(sitemap, /https:\/\/federatedintel\.ai\/lite/);
+    assert.match(llms, /## FIA Lite/);
+    assert.match(llms, /https:\/\/federatedintel\.ai\/lite/);
+  });
+
+  it("states the $99 USD one-time licence and Stripe payment", () => {
+    assert.match(site, /name: "FIA Lite"/);
+    assert.match(site, /price: "\$99"/);
+    assert.match(site, /currency: "USD"/);
+    assert.match(site, /period: "one-time licence, per app"/);
+    assert.match(site, /Paid securely through Stripe/);
+    assert.match(site, /no per-run charge from FIA/);
+    assert.match(liteSection, /LitePriceCard/);
+    assert.match(litePage, /LitePriceCard/);
+  });
+
+  it("links each of the seven live Lite pages", () => {
+    const expected = [
+      "https://legalintel.ai/lia-lite",
+      "https://aquinian.com/aquinian-lite",
+      "https://brandium.pro/brandium-lite",
+      "https://cfosentinel.pro/lite",
+      "https://cinenovelist.com/cine-novelist-lite",
+      "https://execmind.app/execmind-lite",
+      "https://medicalintel.org/mia-lite",
+    ];
+    for (const url of expected) {
+      const escaped = url.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+      assert.match(site, new RegExp(escaped));
+      assert.match(llms, new RegExp(escaped));
+    }
+  });
+
+  it("claims a ChatGPT plugin for all seven apps, in the Work tab for now", () => {
+    assert.match(
+      site,
+      /Every Lite package ships a Claude Project pack, a Claude Desktop extension \(\.mcpb\), a Grok Build pack, and a ChatGPT plugin/,
+    );
+    assert.match(site, /The ChatGPT plugin currently works in ChatGPT's Work tab/);
+    assert.match(site, /support for the Chat tab is coming/);
+    assert.match(site, /LIA Lite also includes a ChatGPT custom GPT/);
+    assert.match(site, /Aquinian Lite also includes a Claude skills zip/);
+    assert.match(site, /More platforms coming: Gemini and Meta AI are in progress/);
+    assert.match(site, /label: "ChatGPT \(Work tab\)"/);
+    const chatgptFlags = [...site.matchAll(/chatgpt: (true|false)/g)].map((m) => m[1]);
+    assert.deepEqual(chatgptFlags, ["true", "true", "true", "true", "true", "true", "true"]);
+    const skillsFlags = [...site.matchAll(/"claude-skills": (true|false)/g)].map((m) => m[1]);
+    assert.deepEqual(skillsFlags, ["false", "true", "false", "false", "false", "false", "false"]);
+    assert.match(litePage, /id="platforms"/);
+    assert.match(llms, /ChatGPT plugin currently works in ChatGPT's Work tab/);
+    assert.match(llms, /More platforms coming: Gemini and Meta AI are in progress/);
+  });
+
+  it("does not mention coupons, cost-plus, dual-engine Lite, endorsements or CarCounsel", () => {
+    for (const file of liteFiles) {
+      const source = read(file);
+      assert.doesNotMatch(source, /coupon|discount code|promo code|GRATIS|INTRO-/i, file);
+      assert.doesNotMatch(source, /cost-plus|test cost/i, file);
+      assert.doesNotMatch(source, /CarCounsel/i, file);
+      assert.doesNotMatch(source, /autoplay/i, file);
+      assert.doesNotMatch(source, /cookie banner/i, file);
+      assert.doesNotMatch(source, /OpenAI support/i, file);
+      assert.doesNotMatch(source, /ChatGPT is not yet shipped/i, file);
+      assert.doesNotMatch(
+        source,
+        /Aquinian Lite[^.]*dual-engine|dual-engine[^.]*Aquinian Lite/i,
+        file,
+      );
+    }
+    assert.match(site, /Aquinian Lite is not Aquinian Studio and does not run two engines/);
+  });
+
+  it("explains purchase, email delivery and install, and Lite versus Pro", () => {
+    assert.match(site, /Buy the licence/);
+    assert.match(site, /licence key and signed/);
+    assert.match(site, /Install on your platform/);
+    assert.match(site, /Lite is not a Pro seat/);
+    assert.match(litePage, /id="how"/);
+    assert.match(litePage, /id="apps"/);
   });
 });

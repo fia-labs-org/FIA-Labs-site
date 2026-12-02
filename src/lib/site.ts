@@ -12,9 +12,16 @@ export const PAGE_COPY = {
   work: {
     title: "The desks — FIA Labs",
     description:
-      "FIA Plan is the house seat for the suite — one plan, Federation included. Seven live Pro desks. Legal Intel is offered as LIA Pro, LIA SC and LIA Chambers. Conversations, files, matters, and memory stay on the desk that owns them. Only authorised FIA Briefs cross desks.",
+      "FIA Plan is the house seat for the suite — one plan, Federation included. Seven live Pro desks, and FIA Lite: a $99 USD one-time licence that runs each app's method on your own AI subscription. Legal Intel is offered as LIA Pro, LIA SC and LIA Chambers. Conversations, files, matters, and memory stay on the desk that owns them. Only authorised FIA Briefs cross desks.",
     path: "/work",
   },
+  lite: {
+    title: "FIA Lite — FIA Labs",
+    description:
+      "FIA Lite packages each app's method and skills to run inside your own AI subscription. A $99 USD one-time licence per app, paid securely through Stripe. No per-run charges from FIA.",
+    path: "/lite",
+  },
+
   lia: {
     title: "Legal Intel (LIA Pro, LIA SC, LIA Chambers) — FIA Labs",
     description:
@@ -126,6 +133,7 @@ export const NAV = [
   { href: "/research", label: "Research", index: "03" },
   { href: "/africa", label: "Africa", index: "04" },
   { href: "/company", label: "Company", index: "05" },
+  { href: "/lite", label: "Lite", index: "06" },
 ] as const;
 
 export type AppStatus = "live" | "forthcoming";
@@ -479,6 +487,198 @@ export const FIA_PLAN = {
   alternative:
     "FIA Plan is an alternative to a single-desk seat, not an extra charge on top of LIA Pro or LIA SC. It includes LIA SC; it does not include LIA Chambers.",
 } as const;
+
+
+/** One-time licences that run each app's method on the buyer's own AI subscription. */
+export const LITE = {
+  name: "FIA Lite",
+  kicker: "One-time licence",
+  price: "$99",
+  period: "one-time licence, per app",
+  currency: "USD",
+  cta: "Choose an app",
+  footerFact: "Paid securely through Stripe · no per-run charges from FIA",
+  headline: "The method on the AI you already use.",
+  blurb:
+    "Each Lite package is that app's method and skills, built to run inside the AI subscription you already pay for. There is no hosted FIA desk in the package, and no per-run charge from FIA. A single $99 USD licence, paid once, is for one app.",
+  versusPro:
+    "Pro is the hosted desk: you sign in, work in a FIA workspace, and spend desk credits. Lite is not a Pro seat. It packages the method so you can run it on your own Claude, Grok or ChatGPT subscription. Aquinian Lite is not Aquinian Studio and does not run two engines.",
+} as const;
+
+export const LITE_STEPS = [
+  {
+    index: "01",
+    title: "Buy the licence",
+    body: "Open the app's Lite page and pay $99 USD, once, through Stripe. Each licence is for a single app.",
+  },
+  {
+    index: "02",
+    title: "Collect the email",
+    body: "FIA emails you a licence key and signed links to download that app's packages.",
+  },
+  {
+    index: "03",
+    title: "Install on your platform",
+    body: "Load the package into a Claude Project, a Claude Desktop extension, or Grok Build, or use the ChatGPT plugin in ChatGPT's Work tab. LIA Lite also has a custom GPT you can open on ChatGPT — no file to install.",
+  },
+] as const;
+
+export const LITE_PLATFORMS = [
+  { id: "claude-project", label: "Claude Project" },
+  { id: "claude-desktop", label: "Claude Desktop (.mcpb)" },
+  { id: "claude-skills", label: "Claude skills" },
+  { id: "grok", label: "Grok Build" },
+  { id: "chatgpt", label: "ChatGPT (Work tab)" },
+] as const;
+
+export type LitePlatformId = (typeof LITE_PLATFORMS)[number]["id"];
+
+export const LITE_APPS = [
+  {
+    id: "lia",
+    name: "LIA Lite",
+    shortName: "LIA",
+    url: "https://legalintel.ai/lia-lite",
+    summary:
+      "The LIA method — evidence, inference and gap kept apart — on your own ChatGPT, Claude or Grok subscription.",
+    platforms: {
+      "claude-project": true,
+      "claude-desktop": true,
+      "claude-skills": false,
+      grok: true,
+      chatgpt: true,
+    },
+  },
+  {
+    id: "aquinian",
+    name: "Aquinian Lite",
+    shortName: "Aquinian",
+    url: "https://aquinian.com/aquinian-lite",
+    summary:
+      "The Aquinian method for theology and philosophy, on your own ChatGPT, Claude or Grok subscription.",
+    platforms: {
+      "claude-project": true,
+      "claude-desktop": true,
+      "claude-skills": true,
+      grok: true,
+      chatgpt: true,
+    },
+  },
+  {
+    id: "brandium",
+    name: "Brandium Lite",
+    shortName: "Brandium",
+    url: "https://brandium.pro/brandium-lite",
+    summary:
+      "Brand strategy and campaign math, on your own ChatGPT, Claude or Grok subscription.",
+    platforms: {
+      "claude-project": true,
+      "claude-desktop": true,
+      "claude-skills": false,
+      grok: true,
+      chatgpt: true,
+    },
+  },
+  {
+    id: "cfo-sentinel",
+    name: "CFO Sentinel Lite",
+    shortName: "CFO Sentinel",
+    url: "https://cfosentinel.pro/lite",
+    summary:
+      "Cash, margins, runway and downside, on your own ChatGPT, Claude or Grok subscription.",
+    platforms: {
+      "claude-project": true,
+      "claude-desktop": true,
+      "claude-skills": false,
+      grok: true,
+      chatgpt: true,
+    },
+  },
+  {
+    id: "cine-novelist",
+    name: "Cine Novelist Lite",
+    shortName: "Cine Novelist",
+    url: "https://cinenovelist.com/cine-novelist-lite",
+    summary:
+      "Character, structure, theme and scene, on your own ChatGPT, Claude or Grok subscription.",
+    platforms: {
+      "claude-project": true,
+      "claude-desktop": true,
+      "claude-skills": false,
+      grok: true,
+      chatgpt: true,
+    },
+  },
+  {
+    id: "execmind",
+    name: "ExecMind Lite",
+    shortName: "ExecMind",
+    url: "https://execmind.app/execmind-lite",
+    summary:
+      "Structured decision support for executives, on your own ChatGPT, Claude or Grok subscription.",
+    platforms: {
+      "claude-project": true,
+      "claude-desktop": true,
+      "claude-skills": false,
+      grok: true,
+      chatgpt: true,
+    },
+  },
+  {
+    id: "mia",
+    name: "MIA Lite",
+    shortName: "MIA",
+    url: "https://medicalintel.org/mia-lite",
+    summary:
+      "Medical literature and medico-legal reading, on your own ChatGPT, Claude or Grok subscription.",
+    platforms: {
+      "claude-project": true,
+      "claude-desktop": true,
+      "claude-skills": false,
+      grok: true,
+      chatgpt: true,
+    },
+  },
+] as const;
+
+export const LITE_PLATFORM_NOTE =
+  "Every Lite package ships a Claude Project pack, a Claude Desktop extension (.mcpb), a Grok Build pack, and a ChatGPT plugin. The ChatGPT plugin currently works in ChatGPT's Work tab; support for the Chat tab is coming. LIA Lite also includes a ChatGPT custom GPT. Aquinian Lite also includes a Claude skills zip.";
+
+export const LITE_PLATFORMS_COMING =
+  "More platforms coming: Gemini and Meta AI are in progress.";
+
+export const LITE_FAQS = [
+  {
+    id: "lite-what",
+    q: "What is FIA Lite?",
+    a: "Each Lite package is that app's method and skills, packaged to run inside the AI subscription you already pay for. It is a one-time $99 USD licence per app, paid securely through Stripe. There is no per-run charge from FIA.",
+  },
+  {
+    id: "lite-platforms",
+    q: "Which platforms does Lite work with?",
+    a: "All seven apps ship a Claude Project pack, a Claude Desktop extension (.mcpb), a Grok Build pack, and a ChatGPT plugin. The ChatGPT plugin currently works in ChatGPT's Work tab; support for the Chat tab is coming. LIA Lite also includes a ChatGPT custom GPT. Aquinian Lite also includes a Claude skills zip. More platforms coming: Gemini and Meta AI are in progress.",
+  },
+  {
+    id: "lite-vs-pro",
+    q: "How is Lite different from Pro?",
+    a: "Pro is the hosted desk: you sign in, work in a FIA workspace, and spend desk credits. Lite is not a Pro seat. It runs on your own Claude, Grok or ChatGPT subscription. Aquinian Lite is not Aquinian Studio and does not run two engines.",
+  },
+  {
+    id: "lite-after-purchase",
+    q: "What happens after I buy?",
+    a: "FIA emails you a licence key and signed download links. You then install the package on your platform, or use the ChatGPT plugin in ChatGPT's Work tab. LIA Lite also has a custom GPT you can open on ChatGPT.",
+  },
+] as const;
+
+export const LITE_FAQ_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: LITE_FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
 
 export const FAQS = [
   {

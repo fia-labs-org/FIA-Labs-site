@@ -6,6 +6,7 @@ import {
   FAQS,
   FIA_PLAN,
   LAB,
+  LITE,
   PAGE_COPY,
   VOICES,
   pageHead,
@@ -127,6 +128,19 @@ function CompanyPage() {
             className="mt-6 inline-flex h-11 items-center text-sm text-fg"
           >
             The house seat on Work
+          </Link>
+        </section>
+
+        <section className="border-b border-border py-14" id="lite-note">
+          <p className="font-mono text-[11px] tracking-[0.22em] text-subtle uppercase">
+            {LITE.kicker}
+          </p>
+          <h2 className="mt-3 font-display text-3xl md:text-4xl">{LITE.name}</h2>
+          <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed text-muted">
+            {LITE.blurb}
+          </p>
+          <Link to="/lite" className="mt-6 inline-flex h-11 items-center text-sm text-fg">
+            What Lite is
           </Link>
         </section>
 

@@ -46,7 +46,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Primary">
           {NAV.map((item) => {
             const current =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
