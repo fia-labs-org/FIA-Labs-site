@@ -356,8 +356,9 @@ describe("FIA Lite pricing and platforms", () => {
       "https://medicalintel.org/mia-lite",
     ];
     for (const url of expected) {
-      assert.match(site, new RegExp(url.replace(/\./g, "\\.")));
-      assert.match(llms, new RegExp(url.replace(/\./g, "\\.")));
+      const escaped = url.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+      assert.match(site, new RegExp(escaped));
+      assert.match(llms, new RegExp(escaped));
     }
   });
 
