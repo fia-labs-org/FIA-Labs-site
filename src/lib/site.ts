@@ -502,7 +502,7 @@ export const LITE = {
   blurb:
     "Each Lite package is that app's method and skills, built to run inside the AI subscription you already pay for. There is no hosted FIA desk in the package, and no per-run charge from FIA. A single $99 USD licence, paid once, is for one app.",
   versusPro:
-    "Pro is the hosted desk: you sign in, work in a FIA workspace, and spend desk credits. Lite is not a Pro seat. It packages the method so you can run it on your own Claude or Grok subscription — and, for LIA Lite, on ChatGPT. Aquinian Lite is not Aquinian Studio and does not run two engines.",
+    "Pro is the hosted desk: you sign in, work in a FIA workspace, and spend desk credits. Lite is not a Pro seat. It packages the method so you can run it on your own Claude, Grok or ChatGPT subscription. Aquinian Lite is not Aquinian Studio and does not run two engines.",
 } as const;
 
 export const LITE_STEPS = [
@@ -519,7 +519,7 @@ export const LITE_STEPS = [
   {
     index: "03",
     title: "Install on your platform",
-    body: "Load the package into a Claude Project, a Claude Desktop extension, or Grok Build. For LIA Lite, you can also open the custom GPT on ChatGPT — no file to install.",
+    body: "Load the package into a Claude Project, a Claude Desktop extension, or Grok Build, or use the ChatGPT plugin in ChatGPT's Work tab. LIA Lite also has a custom GPT you can open on ChatGPT — no file to install.",
   },
 ] as const;
 
@@ -528,7 +528,7 @@ export const LITE_PLATFORMS = [
   { id: "claude-desktop", label: "Claude Desktop (.mcpb)" },
   { id: "claude-skills", label: "Claude skills" },
   { id: "grok", label: "Grok Build" },
-  { id: "chatgpt", label: "ChatGPT custom GPT" },
+  { id: "chatgpt", label: "ChatGPT (Work tab)" },
 ] as const;
 
 export type LitePlatformId = (typeof LITE_PLATFORMS)[number]["id"];
@@ -555,13 +555,13 @@ export const LITE_APPS = [
     shortName: "Aquinian",
     url: "https://aquinian.com/aquinian-lite",
     summary:
-      "The Aquinian method for theology and philosophy, on your own Claude or Grok subscription.",
+      "The Aquinian method for theology and philosophy, on your own ChatGPT, Claude or Grok subscription.",
     platforms: {
       "claude-project": true,
       "claude-desktop": true,
       "claude-skills": true,
       grok: true,
-      chatgpt: false,
+      chatgpt: true,
     },
   },
   {
@@ -569,13 +569,14 @@ export const LITE_APPS = [
     name: "Brandium Lite",
     shortName: "Brandium",
     url: "https://brandium.pro/brandium-lite",
-    summary: "Brand strategy and campaign math, on your own Claude or Grok subscription.",
+    summary:
+      "Brand strategy and campaign math, on your own ChatGPT, Claude or Grok subscription.",
     platforms: {
       "claude-project": true,
       "claude-desktop": true,
       "claude-skills": false,
       grok: true,
-      chatgpt: false,
+      chatgpt: true,
     },
   },
   {
@@ -583,13 +584,14 @@ export const LITE_APPS = [
     name: "CFO Sentinel Lite",
     shortName: "CFO Sentinel",
     url: "https://cfosentinel.pro/lite",
-    summary: "Cash, margins, runway and downside, on your own Claude or Grok subscription.",
+    summary:
+      "Cash, margins, runway and downside, on your own ChatGPT, Claude or Grok subscription.",
     platforms: {
       "claude-project": true,
       "claude-desktop": true,
       "claude-skills": false,
       grok: true,
-      chatgpt: false,
+      chatgpt: true,
     },
   },
   {
@@ -597,13 +599,14 @@ export const LITE_APPS = [
     name: "Cine Novelist Lite",
     shortName: "Cine Novelist",
     url: "https://cinenovelist.com/cine-novelist-lite",
-    summary: "Character, structure, theme and scene, on your own Claude or Grok subscription.",
+    summary:
+      "Character, structure, theme and scene, on your own ChatGPT, Claude or Grok subscription.",
     platforms: {
       "claude-project": true,
       "claude-desktop": true,
       "claude-skills": false,
       grok: true,
-      chatgpt: false,
+      chatgpt: true,
     },
   },
   {
@@ -611,13 +614,14 @@ export const LITE_APPS = [
     name: "ExecMind Lite",
     shortName: "ExecMind",
     url: "https://execmind.app/execmind-lite",
-    summary: "Structured decision support for executives, on your own Claude or Grok subscription.",
+    summary:
+      "Structured decision support for executives, on your own ChatGPT, Claude or Grok subscription.",
     platforms: {
       "claude-project": true,
       "claude-desktop": true,
       "claude-skills": false,
       grok: true,
-      chatgpt: false,
+      chatgpt: true,
     },
   },
   {
@@ -626,19 +630,22 @@ export const LITE_APPS = [
     shortName: "MIA",
     url: "https://medicalintel.org/mia-lite",
     summary:
-      "Medical literature and medico-legal reading, on your own Claude or Grok subscription.",
+      "Medical literature and medico-legal reading, on your own ChatGPT, Claude or Grok subscription.",
     platforms: {
       "claude-project": true,
       "claude-desktop": true,
       "claude-skills": false,
       grok: true,
-      chatgpt: false,
+      chatgpt: true,
     },
   },
 ] as const;
 
 export const LITE_PLATFORM_NOTE =
-  "Every Lite package ships a Claude Project pack, a Claude Desktop extension (.mcpb), and a Grok Build pack. LIA Lite also includes a ChatGPT custom GPT. Aquinian Lite also includes a Claude skills zip. ChatGPT is not yet shipped for the other apps.";
+  "Every Lite package ships a Claude Project pack, a Claude Desktop extension (.mcpb), a Grok Build pack, and a ChatGPT plugin. The ChatGPT plugin currently works in ChatGPT's Work tab; support for the Chat tab is coming. LIA Lite also includes a ChatGPT custom GPT. Aquinian Lite also includes a Claude skills zip.";
+
+export const LITE_PLATFORMS_COMING =
+  "More platforms coming: Gemini and Meta AI are in progress.";
 
 export const LITE_FAQS = [
   {
@@ -649,17 +656,17 @@ export const LITE_FAQS = [
   {
     id: "lite-platforms",
     q: "Which platforms does Lite work with?",
-    a: "All seven apps ship a Claude Project pack, a Claude Desktop extension (.mcpb), and a Grok Build pack. LIA Lite also includes a ChatGPT custom GPT. Aquinian Lite also includes a Claude skills zip. ChatGPT is not yet shipped for the other apps.",
+    a: "All seven apps ship a Claude Project pack, a Claude Desktop extension (.mcpb), a Grok Build pack, and a ChatGPT plugin. The ChatGPT plugin currently works in ChatGPT's Work tab; support for the Chat tab is coming. LIA Lite also includes a ChatGPT custom GPT. Aquinian Lite also includes a Claude skills zip. More platforms coming: Gemini and Meta AI are in progress.",
   },
   {
     id: "lite-vs-pro",
     q: "How is Lite different from Pro?",
-    a: "Pro is the hosted desk: you sign in, work in a FIA workspace, and spend desk credits. Lite is not a Pro seat. It runs on your own Claude or Grok subscription — and, for LIA Lite, on ChatGPT. Aquinian Lite is not Aquinian Studio and does not run two engines.",
+    a: "Pro is the hosted desk: you sign in, work in a FIA workspace, and spend desk credits. Lite is not a Pro seat. It runs on your own Claude, Grok or ChatGPT subscription. Aquinian Lite is not Aquinian Studio and does not run two engines.",
   },
   {
     id: "lite-after-purchase",
     q: "What happens after I buy?",
-    a: "FIA emails you a licence key and signed download links. You then install the package on your platform, or, for LIA Lite, open the custom GPT on ChatGPT.",
+    a: "FIA emails you a licence key and signed download links. You then install the package on your platform, or use the ChatGPT plugin in ChatGPT's Work tab. LIA Lite also has a custom GPT you can open on ChatGPT.",
   },
 ] as const;
 

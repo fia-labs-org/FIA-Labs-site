@@ -32,7 +32,7 @@ Rooms stay separate. Conversations, files, matters, and memory are not shared ac
 
 FIA Lite packages each app's method and skills to run inside the AI subscription you already pay for. It is a $99 USD one-time licence per app, paid securely through Stripe. There is no per-run charge from FIA. After purchase, FIA emails a licence key and signed download links.
 
-Every Lite package ships a Claude Project pack, a Claude Desktop extension (.mcpb), and a Grok Build pack. LIA Lite also includes a ChatGPT custom GPT. Aquinian Lite also includes a Claude skills zip. ChatGPT is not yet shipped for the other apps. Aquinian Lite is not Aquinian Studio and does not run two engines. Lite is not a Pro seat.
+Every Lite package ships a Claude Project pack, a Claude Desktop extension (.mcpb), a Grok Build pack, and a ChatGPT plugin. The ChatGPT plugin currently works in ChatGPT's Work tab; support for the Chat tab is coming. LIA Lite also includes a ChatGPT custom GPT. Aquinian Lite also includes a Claude skills zip. More platforms coming: Gemini and Meta AI are in progress. Aquinian Lite is not Aquinian Studio and does not run two engines. Lite is not a Pro seat.
 
 - [LIA Lite](https://legalintel.ai/lia-lite)
 - [Aquinian Lite](https://aquinian.com/aquinian-lite)

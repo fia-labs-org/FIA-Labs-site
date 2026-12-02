@@ -362,20 +362,24 @@ describe("FIA Lite pricing and platforms", () => {
     }
   });
 
-  it("claims only the platforms that ship, with ChatGPT limited to LIA Lite", () => {
+  it("claims a ChatGPT plugin for all seven apps, in the Work tab for now", () => {
     assert.match(
       site,
-      /Every Lite package ships a Claude Project pack, a Claude Desktop extension \(\.mcpb\), and a Grok Build pack/,
+      /Every Lite package ships a Claude Project pack, a Claude Desktop extension \(\.mcpb\), a Grok Build pack, and a ChatGPT plugin/,
     );
+    assert.match(site, /The ChatGPT plugin currently works in ChatGPT's Work tab/);
+    assert.match(site, /support for the Chat tab is coming/);
     assert.match(site, /LIA Lite also includes a ChatGPT custom GPT/);
     assert.match(site, /Aquinian Lite also includes a Claude skills zip/);
-    assert.match(site, /ChatGPT is not yet shipped for the other apps/);
-    // ChatGPT true only on the LIA app entry; other LITE_APPS set chatgpt: false.
+    assert.match(site, /More platforms coming: Gemini and Meta AI are in progress/);
+    assert.match(site, /label: "ChatGPT \(Work tab\)"/);
     const chatgptFlags = [...site.matchAll(/chatgpt: (true|false)/g)].map((m) => m[1]);
-    assert.deepEqual(chatgptFlags, ["true", "false", "false", "false", "false", "false", "false"]);
+    assert.deepEqual(chatgptFlags, ["true", "true", "true", "true", "true", "true", "true"]);
     const skillsFlags = [...site.matchAll(/"claude-skills": (true|false)/g)].map((m) => m[1]);
     assert.deepEqual(skillsFlags, ["false", "true", "false", "false", "false", "false", "false"]);
     assert.match(litePage, /id="platforms"/);
+    assert.match(llms, /ChatGPT plugin currently works in ChatGPT's Work tab/);
+    assert.match(llms, /More platforms coming: Gemini and Meta AI are in progress/);
   });
 
   it("does not mention coupons, cost-plus, dual-engine Lite, endorsements or CarCounsel", () => {
@@ -386,6 +390,8 @@ describe("FIA Lite pricing and platforms", () => {
       assert.doesNotMatch(source, /CarCounsel/i, file);
       assert.doesNotMatch(source, /autoplay/i, file);
       assert.doesNotMatch(source, /cookie banner/i, file);
+      assert.doesNotMatch(source, /OpenAI support/i, file);
+      assert.doesNotMatch(source, /ChatGPT is not yet shipped/i, file);
       assert.doesNotMatch(
         source,
         /Aquinian Lite[^.]*dual-engine|dual-engine[^.]*Aquinian Lite/i,

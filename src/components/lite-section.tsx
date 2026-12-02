@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { LITE, LITE_APPS, LITE_PLATFORM_NOTE } from "@/lib/site";
+import { LITE, LITE_APPS, LITE_PLATFORM_NOTE, LITE_PLATFORMS_COMING } from "@/lib/site";
 
 type LiteSectionProps = {
   variant?: "full" | "teaser";
@@ -74,6 +74,7 @@ export function LiteSection({ variant = "full" }: LiteSectionProps) {
         </ul>
 
         <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">{LITE_PLATFORM_NOTE}</p>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">{LITE_PLATFORMS_COMING}</p>
         <Link
           to="/lite"
           hash="platforms"

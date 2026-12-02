@@ -10,6 +10,7 @@ import {
   LITE_FAQS,
   LITE_PLATFORM_NOTE,
   LITE_PLATFORMS,
+  LITE_PLATFORMS_COMING,
   LITE_STEPS,
   PAGE_COPY,
   pageHead,
@@ -85,12 +86,16 @@ function LitePage() {
           <p className="mt-4 max-w-3xl text-[0.95rem] leading-relaxed text-muted">
             {LITE_PLATFORM_NOTE}
           </p>
+          <p className="mt-3 max-w-3xl text-[0.95rem] leading-relaxed text-muted">
+            {LITE_PLATFORMS_COMING}
+          </p>
           <div className="mt-10 overflow-x-auto border border-border">
             <table className="min-w-[40rem] w-full border-collapse text-left">
               <caption className="sr-only">
-                Lite platform support by app. Claude Project, Claude Desktop, and Grok Build ship
-                for every app. Claude skills ship for Aquinian Lite. A ChatGPT custom GPT ships for
-                LIA Lite only.
+                Lite platform support by app. Claude Project, Claude Desktop, Grok Build, and a
+                ChatGPT plugin ship for every app. The ChatGPT plugin currently works in ChatGPT's
+                Work tab; support for the Chat tab is coming. Claude skills ship for Aquinian Lite.
+                LIA Lite also includes a ChatGPT custom GPT.
               </caption>
               <thead>
                 <tr className="border-b border-border bg-surface">
