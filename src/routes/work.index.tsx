@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { FiaPlanSection } from "@/components/fia-plan-section";
+import { LiteSection } from "@/components/lite-section";
 import { PageFrame } from "@/components/page-frame";
 import { APPS, PAGE_COPY, pageHead } from "@/lib/site";
 
@@ -15,9 +16,10 @@ function WorkPage() {
     <PageFrame
       index="01 · Work"
       title="The desk."
-      dek="Seven live Pro desks. Legal Intel is offered as LIA Pro, LIA SC and LIA Chambers. FIA Plan is the house seat — one plan for the suite, Federation included. Conversations, files, matters, and memory stay on the desk that owns them. Only authorised FIA Briefs cross desks."
+      dek="Seven live Pro desks, and FIA Lite: a $99 USD one-time licence that packages each app's method for your own AI subscription. Legal Intel is offered as LIA Pro, LIA SC and LIA Chambers. FIA Plan is the house seat — one plan for the suite, Federation included. Conversations, files, matters, and memory stay on the desk that owns them. Only authorised FIA Briefs cross desks."
     >
       <FiaPlanSection />
+      <LiteSection />
       <div className="mx-auto max-w-6xl px-5 py-10 md:px-8 md:py-14">
         <ol className="divide-y divide-border border-y border-border">
           {APPS.map((app, i) => (
