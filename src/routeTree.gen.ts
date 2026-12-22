@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AfricaRouteImport } from './routes/africa'
 import { Route as AppsRouteImport } from './routes/apps'
 import { Route as AuditAiAgentDecisionsRouteImport } from './routes/audit-ai-agent-decisions'
+import { Route as BeyondVectorSearchRouteImport } from './routes/beyond-vector-search'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesPolicyRouteImport } from './routes/cookies-policy'
@@ -47,6 +48,11 @@ const AppsRoute = AppsRouteImport.update({
 const AuditAiAgentDecisionsRoute = AuditAiAgentDecisionsRouteImport.update({
   id: '/audit-ai-agent-decisions',
   path: '/audit-ai-agent-decisions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeyondVectorSearchRoute = BeyondVectorSearchRouteImport.update({
+  id: '/beyond-vector-search',
+  path: '/beyond-vector-search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompanyRoute = CompanyRouteImport.update({
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/africa': typeof AfricaRoute
   '/apps': typeof AppsRoute
   '/audit-ai-agent-decisions': typeof AuditAiAgentDecisionsRoute
+  '/beyond-vector-search': typeof BeyondVectorSearchRoute
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/cookies-policy': typeof CookiesPolicyRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/africa': typeof AfricaRoute
   '/apps': typeof AppsRoute
   '/audit-ai-agent-decisions': typeof AuditAiAgentDecisionsRoute
+  '/beyond-vector-search': typeof BeyondVectorSearchRoute
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/cookies-policy': typeof CookiesPolicyRoute
@@ -173,6 +181,7 @@ export interface FileRoutesById {
   '/africa': typeof AfricaRoute
   '/apps': typeof AppsRoute
   '/audit-ai-agent-decisions': typeof AuditAiAgentDecisionsRoute
+  '/beyond-vector-search': typeof BeyondVectorSearchRoute
   '/company': typeof CompanyRoute
   '/contact': typeof ContactRoute
   '/cookies-policy': typeof CookiesPolicyRoute
@@ -196,6 +205,7 @@ export interface FileRouteTypes {
     | '/africa'
     | '/apps'
     | '/audit-ai-agent-decisions'
+    | '/beyond-vector-search'
     | '/company'
     | '/contact'
     | '/cookies-policy'
@@ -217,6 +227,7 @@ export interface FileRouteTypes {
     | '/africa'
     | '/apps'
     | '/audit-ai-agent-decisions'
+    | '/beyond-vector-search'
     | '/company'
     | '/contact'
     | '/cookies-policy'
@@ -237,6 +248,7 @@ export interface FileRouteTypes {
     | '/africa'
     | '/apps'
     | '/audit-ai-agent-decisions'
+    | '/beyond-vector-search'
     | '/company'
     | '/contact'
     | '/cookies-policy'
@@ -259,6 +271,7 @@ export interface RootRouteChildren {
   AfricaRoute: typeof AfricaRoute
   AppsRoute: typeof AppsRoute
   AuditAiAgentDecisionsRoute: typeof AuditAiAgentDecisionsRoute
+  BeyondVectorSearchRoute: typeof BeyondVectorSearchRoute
   CompanyRoute: typeof CompanyRoute
   ContactRoute: typeof ContactRoute
   CookiesPolicyRoute: typeof CookiesPolicyRoute
@@ -302,6 +315,13 @@ declare module '@tanstack/react-router' {
       path: '/audit-ai-agent-decisions'
       fullPath: '/audit-ai-agent-decisions'
       preLoaderRoute: typeof AuditAiAgentDecisionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beyond-vector-search': {
+      id: '/beyond-vector-search'
+      path: '/beyond-vector-search'
+      fullPath: '/beyond-vector-search'
+      preLoaderRoute: typeof BeyondVectorSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/company': {
@@ -429,6 +449,7 @@ const rootRouteChildren: RootRouteChildren = {
   AfricaRoute: AfricaRoute,
   AppsRoute: AppsRoute,
   AuditAiAgentDecisionsRoute: AuditAiAgentDecisionsRoute,
+  BeyondVectorSearchRoute: BeyondVectorSearchRoute,
   CompanyRoute: CompanyRoute,
   ContactRoute: ContactRoute,
   CookiesPolicyRoute: CookiesPolicyRoute,

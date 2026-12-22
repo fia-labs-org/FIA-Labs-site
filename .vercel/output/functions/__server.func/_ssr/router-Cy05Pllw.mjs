@@ -6,7 +6,7 @@ import { a as Menu, i as Moon, n as TriangleAlert, r as Sun, t as X } from "../_
 import { n as clsx } from "../_libs/class-variance-authority+clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-Bk8a0obG.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-Cy05Pllw.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -167,6 +167,11 @@ function SiteFooter() {
 							to: "/what-is-symbolic-ai",
 							className: "text-sm text-muted hover:text-fg",
 							children: "What is symbolic AI?"
+						}) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: "/beyond-vector-search",
+							className: "text-sm text-muted hover:text-fg",
+							children: "Beyond vector search"
 						}) }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 							to: "/audit-ai-agent-decisions",
@@ -645,7 +650,7 @@ function AuthProvider({ children }) {
 }
 var styles_default = "/assets/styles-C-PY8epH.css";
 var APP_NAME = "FIA Labs";
-var Route$19 = createRootRoute({
+var Route$20 = createRootRoute({
 	head: () => ({
 		meta: [
 			{ charSet: "utf-8" },
@@ -773,26 +778,26 @@ function NotFound() {
 		]
 	});
 }
-var $$splitComponentImporter$14 = () => import("./routes-CO5tU_N7.mjs");
-var Route$18 = createFileRoute("/")({
-	component: lazyRouteComponent($$splitComponentImporter$14, "component"),
+var $$splitComponentImporter$15 = () => import("./routes-8kmBC_V1.mjs");
+var Route$19 = createFileRoute("/")({
+	component: lazyRouteComponent($$splitComponentImporter$15, "component"),
 	head: () => pageHead(PAGE_COPY.home.title, PAGE_COPY.home.description, PAGE_COPY.home.path)
 });
-var $$splitComponentImporter$13 = () => import("./africa-B0nmW7X_.mjs");
-var Route$17 = createFileRoute("/africa")({
-	component: lazyRouteComponent($$splitComponentImporter$13, "component"),
+var $$splitComponentImporter$14 = () => import("./africa-B0nmW7X_.mjs");
+var Route$18 = createFileRoute("/africa")({
+	component: lazyRouteComponent($$splitComponentImporter$14, "component"),
 	head: () => pageHead("Project Africa", "An access grant across Africa. Not a product for sale.", "/africa")
 });
-var Route$16 = createFileRoute("/apps")({ beforeLoad: () => {
+var Route$17 = createFileRoute("/apps")({ beforeLoad: () => {
 	throw redirect({
 		to: "/work",
 		statusCode: 308
 	});
 } });
-var PATH = "/audit-ai-agent-decisions";
-var DESCRIPTION$1 = "Reconstruct an AI agent's decision, test the record with evidence, inference and gap, and design human approvals that hold up later.";
-var $$splitComponentImporter$12 = () => import("./audit-ai-agent-decisions-B13t0eyr.mjs");
-var TITLE = "How to audit AI agent decisions: a step-by-step guide | FIA Labs";
+var PATH$1 = "/audit-ai-agent-decisions";
+var DESCRIPTION$2 = "Reconstruct an AI agent's decision, test the record with evidence, inference and gap, and design human approvals that hold up later.";
+var $$splitComponentImporter$13 = () => import("./audit-ai-agent-decisions-BNd9KuZV.mjs");
+var TITLE$1 = "How to audit AI agent decisions: a step-by-step guide | FIA Labs";
 var AUDIT_FAQS = [
 	{
 		q: "What should an AI agent audit trail record?",
@@ -819,7 +824,41 @@ var AUDIT_FAQS = [
 		a: "No. FIA Labs builds governed specialist desks, for law, medicine, finance, executive decisions and other fields, that keep evidence, inference and gap apart and show their working. This page is a method guide, not a product pitch for a governance platform."
 	}
 ];
-var Route$15 = createFileRoute("/audit-ai-agent-decisions")({
+var Route$16 = createFileRoute("/audit-ai-agent-decisions")({
+	head: () => pageHead(TITLE$1, DESCRIPTION$2, PATH$1),
+	component: lazyRouteComponent($$splitComponentImporter$13, "component")
+});
+var PATH = "/beyond-vector-search";
+var DESCRIPTION$1 = "Why vector search and RAG struggle with tables, identifiers and exact citations, and how governed neuro-symbolic reasoning keeps AI answers traceable.";
+var $$splitComponentImporter$12 = () => import("./beyond-vector-search-CDYBFkXq.mjs");
+var TITLE = "Beyond Vector Search: Why RAG Breaks on High-Stakes Structured Work | FIA Labs";
+var BEYOND_VECTOR_FAQS = [
+	{
+		q: "Why does RAG fail on tables and structured documents?",
+		a: "When a table, figure or schedule is split into chunks, rows, columns and headings often come apart. Similarity search then retrieves a fragment of text, not the cell, row or clause that would actually support a claim. Identifiers and exact citations can also fail to match on meaning, so a fluent answer can rest on the wrong part of the file."
+	},
+	{
+		q: "What is the difference between process auditability and evidentiary auditability?",
+		a: "A process log shows that a step ran and who approved it. Evidentiary auditability shows that each claim traces to the exact source that supports it, and that missing material is marked. A complete log is not the same as a supported answer."
+	},
+	{
+		q: "What is neuro-symbolic AI?",
+		a: "Neuro-symbolic AI combines neural methods, which read messy language, with symbolic methods, which represent knowledge as explicit rules and apply them in steps a person can follow. FIA Labs uses this pairing so a generation engine can propose and a symbolic engine can test."
+	},
+	{
+		q: "Does neuro-symbolic AI replace vector search?",
+		a: "No. Retrieval still belongs where it finds relevant prose quickly. The point is governance and traceability: structure preserved, rules applied openly, and evidence, inference and gap kept apart. Hybrid approaches are common."
+	},
+	{
+		q: "How can I check whether an AI answer is supported by the source?",
+		a: "For each claim, ask whether you can point to the exact passage, cell or clause; whether structure was preserved; whether identifiers were matched exactly; whether missing material is listed; whether inference is labelled as inference; and whether a person with authority signed off."
+	},
+	{
+		q: "Does FIA Labs sell a retrieval or governance platform?",
+		a: "No. FIA Labs builds governed specialist desks, for law, medicine, finance, executive decisions and other fields. This page is a method explainer, not a product pitch for a retrieval or governance platform."
+	}
+];
+var Route$15 = createFileRoute("/beyond-vector-search")({
 	head: () => pageHead(TITLE, DESCRIPTION$1, PATH),
 	component: lazyRouteComponent($$splitComponentImporter$12, "component")
 });
@@ -828,7 +867,7 @@ var Route$14 = createFileRoute("/company")({
 	component: lazyRouteComponent($$splitComponentImporter$11, "component"),
 	head: () => pageHead(PAGE_COPY.company.title, PAGE_COPY.company.description, PAGE_COPY.company.path)
 });
-var $$splitComponentImporter$10 = () => import("./contact-Bt4OAc5i.mjs");
+var $$splitComponentImporter$10 = () => import("./contact-Ce5M391z.mjs");
 var Route$13 = createFileRoute("/contact")({
 	component: lazyRouteComponent($$splitComponentImporter$10, "component"),
 	head: () => pageHead(PAGE_COPY.contact.title, PAGE_COPY.contact.description, PAGE_COPY.contact.path)
@@ -845,7 +884,7 @@ var Route$11 = createFileRoute("/lia")({ beforeLoad: () => {
 		statusCode: 308
 	});
 } });
-var $$splitComponentImporter$8 = () => import("./method--4Lj2ECC.mjs");
+var $$splitComponentImporter$8 = () => import("./method-D_H12x3X.mjs");
 var Route$10 = createFileRoute("/method")({
 	component: lazyRouteComponent($$splitComponentImporter$8, "component"),
 	head: () => pageHead("Method", "Federation, dual engines, symbolic arbitration, and a rule that the working has to be showable.", "/method")
@@ -867,7 +906,7 @@ var Route$7 = createFileRoute("/privacy")({
 	component: lazyRouteComponent($$splitComponentImporter$7, "component"),
 	head: () => pageHead("Privacy", "How FIA Labs collects, uses, and holds data.", "/privacy")
 });
-var $$splitComponentImporter$6 = () => import("./research-BE5vGznb.mjs");
+var $$splitComponentImporter$6 = () => import("./research-MV919ezg.mjs");
 var Route$6 = createFileRoute("/research")({
 	component: lazyRouteComponent($$splitComponentImporter$6, "component"),
 	head: () => pageHead("Research", "Truth infrastructure: essays on evidence, inference, and the architecture of institutional AI.", "/research")
@@ -877,7 +916,7 @@ var Route$5 = createFileRoute("/terms")({
 	component: lazyRouteComponent($$splitComponentImporter$5, "component"),
 	head: () => pageHead("Terms", "Terms of use for FIA Labs applications and this site.", "/terms")
 });
-var $$splitComponentImporter$4 = () => import("./what-is-symbolic-ai-C2JEcWio.mjs");
+var $$splitComponentImporter$4 = () => import("./what-is-symbolic-ai-DHSllc6i.mjs");
 var DESCRIPTION = "A plain definition of symbolic AI, how it differs from neural AI, why expert systems still matter, and how FIA Labs pairs a generation engine with symbolic arbitration.";
 var Route$4 = createFileRoute("/what-is-symbolic-ai")({
 	head: () => pageHead("What is symbolic AI? Symbolic vs neural AI, and how FIA Labs uses both", DESCRIPTION, "/what-is-symbolic-ai"),
@@ -895,7 +934,7 @@ var Route$1 = createFileRoute("/work/")({
 	component: lazyRouteComponent($$splitComponentImporter$1, "component"),
 	head: () => pageHead(PAGE_COPY.work.title, PAGE_COPY.work.description, PAGE_COPY.work.path)
 });
-var $$splitComponentImporter = () => import("./work._slug-D5Q6zzVB.mjs");
+var $$splitComponentImporter = () => import("./work._slug-DqQu3GFh.mjs");
 var Route = createFileRoute("/work/$slug")({
 	component: lazyRouteComponent($$splitComponentImporter, "component"),
 	beforeLoad: ({ params }) => {
@@ -916,90 +955,95 @@ var Route = createFileRoute("/work/$slug")({
 		return pageHead(app?.name ?? "Work", app?.summary, `/work/${params.slug}`);
 	}
 });
-var IndexRoute = Route$18.update({
+var IndexRoute = Route$19.update({
 	id: "/",
 	path: "/",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
-var AfricaRoute = Route$17.update({
+var AfricaRoute = Route$18.update({
 	id: "/africa",
 	path: "/africa",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
-var AppsRoute = Route$16.update({
+var AppsRoute = Route$17.update({
 	id: "/apps",
 	path: "/apps",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
-var AuditAiAgentDecisionsRoute = Route$15.update({
+var AuditAiAgentDecisionsRoute = Route$16.update({
 	id: "/audit-ai-agent-decisions",
 	path: "/audit-ai-agent-decisions",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
+});
+var BeyondVectorSearchRoute = Route$15.update({
+	id: "/beyond-vector-search",
+	path: "/beyond-vector-search",
+	getParentRoute: () => Route$20
 });
 var CompanyRoute = Route$14.update({
 	id: "/company",
 	path: "/company",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var ContactRoute = Route$13.update({
 	id: "/contact",
 	path: "/contact",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var CookiesPolicyRoute = Route$12.update({
 	id: "/cookies-policy",
 	path: "/cookies-policy",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var LiaRoute = Route$11.update({
 	id: "/lia",
 	path: "/lia",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var MethodRoute = Route$10.update({
 	id: "/method",
 	path: "/method",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var PricingRoute = Route$9.update({
 	id: "/pricing",
 	path: "/pricing",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var PricingPhilosophyRoute = Route$8.update({
 	id: "/pricing-philosophy",
 	path: "/pricing-philosophy",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var PrivacyRoute = Route$7.update({
 	id: "/privacy",
 	path: "/privacy",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var ResearchRoute = Route$6.update({
 	id: "/research",
 	path: "/research",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var TermsRoute = Route$5.update({
 	id: "/terms",
 	path: "/terms",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var WhatIsSymbolicAiRoute = Route$4.update({
 	id: "/what-is-symbolic-ai",
 	path: "/what-is-symbolic-ai",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var WorkRoute = Route$3.update({
 	id: "/work",
 	path: "/work",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var NewsFiaLabsAicu2026FinalistsRoute = Route$2.update({
 	id: "/news/fia-labs-aicu-2026-finalists",
 	path: "/news/fia-labs-aicu-2026-finalists",
-	getParentRoute: () => Route$19
+	getParentRoute: () => Route$20
 });
 var WorkIndexRoute = Route$1.update({
 	id: "/",
@@ -1019,6 +1063,7 @@ var rootRouteChildren = {
 	AfricaRoute,
 	AppsRoute,
 	AuditAiAgentDecisionsRoute,
+	BeyondVectorSearchRoute,
 	CompanyRoute,
 	ContactRoute,
 	CookiesPolicyRoute,
@@ -1033,7 +1078,7 @@ var rootRouteChildren = {
 	WorkRoute: WorkRoute._addFileChildren(WorkRouteChildren),
 	NewsFiaLabsAicu2026FinalistsRoute
 };
-var routeTree = Route$19._addFileChildren(rootRouteChildren)._addFileTypes();
+var routeTree = Route$20._addFileChildren(rootRouteChildren)._addFileTypes();
 var router_exports = /* @__PURE__ */ __exportAll({ getRouter: () => getRouter });
 function getRouter() {
 	return createRouter({
@@ -1042,4 +1087,4 @@ function getRouter() {
 	});
 }
 //#endregion
-export { PATH as a, DESCRIPTION$1 as i, Route as n, cn as o, AUDIT_FAQS as r, router_exports as t };
+export { PATH as a, PATH$1 as c, DESCRIPTION$1 as i, cn as l, Route as n, AUDIT_FAQS as o, BEYOND_VECTOR_FAQS as r, DESCRIPTION$2 as s, router_exports as t };

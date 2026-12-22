@@ -1,12 +1,12 @@
 import { u as FIA_ORG_ID } from "./site-DzHDP_Sq.mjs";
 import { q as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as PageFrame } from "./page-frame-DwFh0oLd.mjs";
-import { a as PATH, i as DESCRIPTION$1, r as AUDIT_FAQS } from "./router-Bk8a0obG.mjs";
+import { c as PATH$1, o as AUDIT_FAQS, s as DESCRIPTION$2 } from "./router-Cy05Pllw.mjs";
 import { t as JsonLd } from "./json-ld-2dnvi90N.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/audit-ai-agent-decisions-B13t0eyr.js
+//#region node_modules/.nitro/vite/services/ssr/assets/audit-ai-agent-decisions-BNd9KuZV.js
 var import_jsx_runtime = require_jsx_runtime();
 var ORIGIN = "https://federatedintel.ai";
-var URL = `${ORIGIN}${PATH}`;
+var URL = `${ORIGIN}${PATH$1}`;
 var H1 = "How to audit AI agent decisions (and design a human approval that holds up)";
 var ANSWER = "To audit an AI agent's decision, reconstruct it as a chain: what triggered it, which agent and policy version acted, what data it used, what it proposed, who approved it and on what record, what it did, and what happened next. Then test the record, not the narrative: separate what the record establishes (evidence) from what was drawn from it (inference) and what is missing (gap). A human approval counts only if the approver had authority, saw the record the agent acted on, and the approval was still current when the action ran.";
 var JSON_LD = {
@@ -16,7 +16,7 @@ var JSON_LD = {
 			"@type": "Article",
 			"@id": `${URL}#article`,
 			headline: H1,
-			description: DESCRIPTION$1,
+			description: DESCRIPTION$2,
 			url: URL,
 			mainEntityOfPage: URL,
 			inLanguage: "en",

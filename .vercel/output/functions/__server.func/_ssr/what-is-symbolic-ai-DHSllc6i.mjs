@@ -1,6 +1,6 @@
 import { q as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as PageFrame } from "./page-frame-DwFh0oLd.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/what-is-symbolic-ai-C2JEcWio.js
+//#region node_modules/.nitro/vite/services/ssr/assets/what-is-symbolic-ai-DHSllc6i.js
 var import_jsx_runtime = require_jsx_runtime();
 var EYEBROW = "Research";
 var H1 = "What is symbolic AI?";
@@ -91,6 +91,19 @@ function WhatIsSymbolicAiPage() {
 					s.ul ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 						className: "mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted",
 						children: s.ul.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: t }, t.slice(0, 48)))
+					}) : null,
+					s.h === "Why combine them" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "mt-3 text-base leading-relaxed text-muted",
+						children: [
+							"For why retrieval by similarity is not enough on structured, high-stakes files, see",
+							" ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+								to: "/beyond-vector-search",
+								className: "underline underline-offset-4",
+								children: "beyond vector search"
+							}),
+							"."
+						]
 					}) : null
 				] }, i)),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {

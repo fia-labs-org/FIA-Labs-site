@@ -2,7 +2,7 @@ import { h as LAB, r as ARTICLES } from "./site-DzHDP_Sq.mjs";
 import { q as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as PageFrame } from "./page-frame-DwFh0oLd.mjs";
 import { o as ArrowUpRight } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/research-BE5vGznb.js
+//#region node_modules/.nitro/vite/services/ssr/assets/research-MV919ezg.js
 var import_jsx_runtime = require_jsx_runtime();
 function ResearchPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PageFrame, {
@@ -55,6 +55,14 @@ function ResearchPage() {
 					className: "mt-10 max-w-2xl text-sm leading-relaxed text-muted",
 					children: [
 						"For the method in practice, read",
+						" ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: "/beyond-vector-search",
+							className: "text-fg underline underline-offset-4",
+							children: "why retrieval breaks on high-stakes structured work"
+						}),
+						" ",
+						"and",
 						" ",
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 							to: "/audit-ai-agent-decisions",
