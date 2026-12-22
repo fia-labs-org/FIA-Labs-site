@@ -77,6 +77,9 @@ function MethodPage() {
             <Link to="/research" className="text-sm text-muted hover:text-fg">
               Truth infrastructure
             </Link>
+            <Link to="/beyond-vector-search" className="text-sm text-muted hover:text-fg">
+              Why retrieval breaks on structured files
+            </Link>
             <Link to="/audit-ai-agent-decisions" className="text-sm text-muted hover:text-fg">
               For a practical audit guide: how to audit AI agent decisions
             </Link>

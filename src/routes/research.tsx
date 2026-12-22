@@ -67,6 +67,10 @@ function ResearchPage() {
         </ol>
         <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted">
           For the method in practice, read{" "}
+          <Link to="/beyond-vector-search" className="text-fg underline underline-offset-4">
+            why retrieval breaks on high-stakes structured work
+          </Link>{" "}
+          and{" "}
           <Link to="/audit-ai-agent-decisions" className="text-fg underline underline-offset-4">
             how to audit AI agent decisions
           </Link>

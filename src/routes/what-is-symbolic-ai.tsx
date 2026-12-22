@@ -70,6 +70,15 @@ function WhatIsSymbolicAiPage() {
                 ))}
               </ul>
             ) : null}
+            {s.h === "Why combine them" ? (
+              <p className="mt-3 text-base leading-relaxed text-muted">
+                For why retrieval by similarity is not enough on structured, high-stakes files, see{" "}
+                <Link to="/beyond-vector-search" className="underline underline-offset-4">
+                  beyond vector search
+                </Link>
+                .
+              </p>
+            ) : null}
           </section>
         ))}
         <p className="mt-3 text-base leading-relaxed text-muted">

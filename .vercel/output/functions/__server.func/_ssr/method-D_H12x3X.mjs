@@ -2,7 +2,7 @@ import { E as PRINCIPLES, b as METHOD_FAQS, x as METHOD_JSON_LD, y as METHOD_ANS
 import { q as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as PageFrame } from "./page-frame-DwFh0oLd.mjs";
 import { t as JsonLd } from "./json-ld-2dnvi90N.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/method--4Lj2ECC.js
+//#region node_modules/.nitro/vite/services/ssr/assets/method-D_H12x3X.js
 var import_jsx_runtime = require_jsx_runtime();
 function MethodPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(PageFrame, {
@@ -84,6 +84,11 @@ function MethodPage() {
 									to: "/research",
 									className: "text-sm text-muted hover:text-fg",
 									children: "Truth infrastructure"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+									to: "/beyond-vector-search",
+									className: "text-sm text-muted hover:text-fg",
+									children: "Why retrieval breaks on structured files"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 									to: "/audit-ai-agent-decisions",
