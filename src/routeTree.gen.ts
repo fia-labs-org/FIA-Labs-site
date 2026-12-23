@@ -18,6 +18,7 @@ import { Route as CompanyRouteImport } from './routes/company'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesPolicyRouteImport } from './routes/cookies-policy'
 import { Route as LiaRouteImport } from './routes/lia'
+import { Route as LiteRouteImport } from './routes/lite'
 import { Route as MethodRouteImport } from './routes/method'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PricingPhilosophyRouteImport } from './routes/pricing-philosophy'
@@ -73,6 +74,11 @@ const CookiesPolicyRoute = CookiesPolicyRouteImport.update({
 const LiaRoute = LiaRouteImport.update({
   id: '/lia',
   path: '/lia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiteRoute = LiteRouteImport.update({
+  id: '/lite',
+  path: '/lite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MethodRoute = MethodRouteImport.update({
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/cookies-policy': typeof CookiesPolicyRoute
   '/lia': typeof LiaRoute
+  '/lite': typeof LiteRoute
   '/method': typeof MethodRoute
   '/pricing': typeof PricingRoute
   '/pricing-philosophy': typeof PricingPhilosophyRoute
@@ -164,6 +171,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/cookies-policy': typeof CookiesPolicyRoute
   '/lia': typeof LiaRoute
+  '/lite': typeof LiteRoute
   '/method': typeof MethodRoute
   '/pricing': typeof PricingRoute
   '/pricing-philosophy': typeof PricingPhilosophyRoute
@@ -186,6 +194,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/cookies-policy': typeof CookiesPolicyRoute
   '/lia': typeof LiaRoute
+  '/lite': typeof LiteRoute
   '/method': typeof MethodRoute
   '/pricing': typeof PricingRoute
   '/pricing-philosophy': typeof PricingPhilosophyRoute
@@ -210,6 +219,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies-policy'
     | '/lia'
+    | '/lite'
     | '/method'
     | '/pricing'
     | '/pricing-philosophy'
@@ -232,6 +242,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies-policy'
     | '/lia'
+    | '/lite'
     | '/method'
     | '/pricing'
     | '/pricing-philosophy'
@@ -253,6 +264,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies-policy'
     | '/lia'
+    | '/lite'
     | '/method'
     | '/pricing'
     | '/pricing-philosophy'
@@ -276,6 +288,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CookiesPolicyRoute: typeof CookiesPolicyRoute
   LiaRoute: typeof LiaRoute
+  LiteRoute: typeof LiteRoute
   MethodRoute: typeof MethodRoute
   PricingRoute: typeof PricingRoute
   PricingPhilosophyRoute: typeof PricingPhilosophyRoute
@@ -350,6 +363,13 @@ declare module '@tanstack/react-router' {
       path: '/lia'
       fullPath: '/lia'
       preLoaderRoute: typeof LiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lite': {
+      id: '/lite'
+      path: '/lite'
+      fullPath: '/lite'
+      preLoaderRoute: typeof LiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/method': {
@@ -454,6 +474,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CookiesPolicyRoute: CookiesPolicyRoute,
   LiaRoute: LiaRoute,
+  LiteRoute: LiteRoute,
   MethodRoute: MethodRoute,
   PricingRoute: PricingRoute,
   PricingPhilosophyRoute: PricingPhilosophyRoute,
